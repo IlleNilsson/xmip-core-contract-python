@@ -1,10 +1,12 @@
-"""The Python content contract - a technology of xmip-core-contract, in Python.
+"""A content contract in Python - an example of a module of one's own.
 
-ADR-0042 decision 3: a contract may be authored in any declared language over
-the C ABI. An interpreter cannot export the C entrypoint itself, so the shim in
-``shim/`` does: it embeds CPython in-process and forwards the contract table to
-this module (owner, 2026-09-07). Nothing here touches Xmip's Rust or its C
-header; the shim is the only thing that does.
+ADR-0042 decision 3 makes a module of one's own an external module behind the
+C ABI, compiled by its author. An interpreter cannot export the C entrypoint
+itself, so the shim in ``shim/`` does: it embeds CPython in the process that
+loads it, which ADR-0018 keeps out of Xmip's own processes unless
+configuration invites it, and forwards the contract table to this module.
+Nothing here touches Xmip's Rust or its C header; the shim is the only thing
+that does.
 
 What it claims: well-formedness is bytes (ADR-0042 decision 1). A Python
 contract with a real standard replaces ``validate`` and nothing else.

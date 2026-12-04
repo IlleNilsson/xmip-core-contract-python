@@ -3,7 +3,7 @@
 An example, and no part of Xmip: a content contract written in Python, behind
 a C shim that a node opens as a shared library through the module boundary,
 `include/xmip_module.h` in
-[xmip-core-abi](https://github.com/IlleNilsson/xmip-core-abi) (ADR-0012).
+[xmip-core-abi](https://github.com/xmip-io/xmip-core-abi) (ADR-0012).
 
 **It embeds the CPython interpreter in the process that loads it.** The shim
 initializes CPython inside the host, unless something there already has, and
